@@ -1,0 +1,45 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente-texto);
+  font-size: var(--tam-texto);
+  line-height: 1.5;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+h1 {
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  font-size: var(--tam-titulo);
+  margin: 0 0 var(--espacio-s);
+}
+
+h2 {
+  font-family: var(--fuente-titulos);
+  font-weight: 600;
+  font-size: var(--tam-subtitulo);
+  margin: 0 0 var(--espacio-s);
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--espacio-m);
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Accesibilidad: foco visible al navegar con teclado */
+:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 2px;
+}

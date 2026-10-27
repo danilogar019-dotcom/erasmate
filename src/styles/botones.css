@@ -1,0 +1,41 @@
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-s);
+  min-height: var(--alto-tactil);
+  padding: 0 var(--espacio-l);
+  border: 2px solid transparent;
+  border-radius: var(--radio);
+  font-family: var(--fuente-texto);
+  font-size: var(--tam-texto);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.boton:hover {
+  filter: brightness(1.1);
+}
+
+.boton-primario {
+  background-color: var(--color-primario);
+  color: var(--color-texto-sobre-color);
+}
+
+.boton-secundario {
+  background-color: transparent;
+  color: var(--color-primario);
+  border-color: var(--color-primario);
+}
+
+.boton-peligro {
+  background-color: var(--color-error);
+  color: var(--color-texto-sobre-color);
+}
+
+.boton:disabled,
+.boton-deshabilitado {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
