@@ -1,0 +1,22 @@
+.modal {
+  width: calc(100% - 32px);
+  max-width: 400px;
+  padding: var(--espacio-l);
+  border: none;
+  border-radius: var(--radio);
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+/* Fondo oscurecido al 50 %, como en el prototipo */
+.modal::backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal__botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--espacio-s);
+  margin-top: var(--espacio-l);
+}
