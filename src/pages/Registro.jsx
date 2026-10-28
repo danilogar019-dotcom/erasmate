@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import CampoTexto from '../components/CampoTexto';
 import Aviso from '../components/Aviso';
+import { patronEmail } from '../utils/validaciones';
 
 const formularioVacio = { nombre: '', email: '', contrasena: '', repetir: '' };
-const patronEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function validar(datos) {
   const errores = {};

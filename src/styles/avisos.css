@@ -30,3 +30,10 @@
 .aviso--aviso {
   border-color: var(--color-aviso);
 }
+.aviso-conexion {
+  padding: var(--espacio-s) var(--espacio-m);
+  background-color: var(--color-aviso);
+  color: #1B1B1B;
+  font-weight: 600;
+  text-align: center;
+}

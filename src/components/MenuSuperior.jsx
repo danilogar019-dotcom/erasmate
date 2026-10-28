@@ -11,6 +11,7 @@ function MenuSuperior() {
           <li><NavLink to="/" end>Inicio</NavLink></li>
           <li><NavLink to="/ayuda">Ayuda</NavLink></li>
           <li><NavLink to="/login">Iniciar sesión</NavLink></li>
+          <li><NavLink to="/perfil">Perfil</NavLink></li>
         </ul>
       </nav>
 

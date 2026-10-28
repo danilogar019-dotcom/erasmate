@@ -1,0 +1,1 @@
+export const patronEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
