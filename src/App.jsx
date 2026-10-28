@@ -4,12 +4,12 @@ import Login from './pages/Login';
 import Registro from './pages/Registro';
 import Ayuda from './pages/Ayuda';
 import NoEncontrada from './pages/NoEncontrada';
-import BotonTema from './components/BotonTema';
+import MenuSuperior from './components/MenuSuperior';
 
 function App() {
   return (
     <>
-      <BotonTema />
+      <MenuSuperior />
       <Routes>
         <Route path="/" element={<Inicio />} />
         <Route path="/login" element={<Login />} />

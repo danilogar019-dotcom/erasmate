@@ -1,0 +1,60 @@
+.menu-superior {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-m);
+  min-height: 64px;
+  padding: var(--espacio-s) var(--espacio-m);
+  background-color: var(--color-superficie);
+}
+
+.menu-superior__logo {
+  font-family: var(--fuente-titulos);
+  font-size: var(--tam-subtitulo);
+  font-weight: 700;
+  color: var(--color-primario);
+  text-decoration: none;
+}
+
+.menu-superior__enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-superior__enlaces a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--alto-tactil);
+  padding: 0 var(--espacio-m);
+  border-radius: var(--radio);
+  color: var(--color-texto);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.menu-superior__enlaces a:hover {
+  background-color: var(--color-fondo);
+}
+
+/* Página actual: NavLink añade la clase "active" automáticamente */
+.menu-superior__enlaces a.active {
+  background-color: var(--color-primario);
+  color: var(--color-texto-sobre-color);
+}
+
+/* Responsive: en móvil, el menú se coloca en columna */
+@media (max-width: 600px) {
+  .menu-superior {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .menu-superior__enlaces {
+    justify-content: center;
+  }
+}
