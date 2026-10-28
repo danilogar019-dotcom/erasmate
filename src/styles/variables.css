@@ -1,0 +1,38 @@
+/* ===== Modo claro (paleta del prototipo) ===== */
+:root {
+  --color-primario: #1E3A8A;
+  --color-secundario: #0E9F9A;
+  --color-acento: #F5B700;
+  --color-fondo: #FFFFFF;
+  --color-superficie: #F3F5FA;
+  --color-texto: #1B1B1B;
+  --color-error: #C62828;
+  --color-aviso: #EF6C00;
+  --color-texto-sobre-color: #FFFFFF;
+
+  --fuente-titulos: 'Poppins', sans-serif;
+  --fuente-texto: 'Inter', sans-serif;
+  --tam-titulo: 1.5rem;     /* 24px */
+  --tam-subtitulo: 1.125rem; /* 18px */
+  --tam-texto: 1rem;        /* 16px */
+  --tam-caption: 0.75rem;   /* 12px */
+
+  --espacio-s: 8px;
+  --espacio-m: 16px;
+  --espacio-l: 24px;
+  --radio: 12px;
+  --alto-tactil: 48px;      /* zona táctil mínima 44px */
+}
+
+/* ===== Modo oscuro ===== */
+[data-tema="oscuro"] {
+  --color-primario: #93B4F5;
+  --color-secundario: #5EEAD4;
+  --color-acento: #FFD54F;
+  --color-fondo: #121212;
+  --color-superficie: #1E1E1E;
+  --color-texto: #EDEDED;
+  --color-error: #EF9A9A;
+  --color-aviso: #FFB74D;
+  --color-texto-sobre-color: #121212;
+}
