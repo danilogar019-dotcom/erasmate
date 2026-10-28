@@ -1,0 +1,40 @@
+.pagina-ayuda {
+  max-width: 720px;
+}
+
+.pregunta {
+  margin-bottom: var(--espacio-s);
+  border-radius: var(--radio);
+  background-color: var(--color-superficie);
+}
+
+.pregunta summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--alto-tactil);
+  padding: 0 var(--espacio-m);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pregunta p {
+  margin: 0;
+  padding: 0 var(--espacio-m) var(--espacio-m);
+}
+
+.ayuda-emergencia {
+  margin-top: var(--espacio-l);
+  padding: var(--espacio-m);
+  border-left: 6px solid var(--color-error);
+  border-radius: var(--radio);
+  background-color: var(--color-superficie);
+}
+
+.ayuda-emergencia p {
+  margin: 0;
+}
+
+.ayuda-emergencia a {
+  color: var(--color-error);
+  font-weight: 700;
+}
