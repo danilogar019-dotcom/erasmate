@@ -1,0 +1,15 @@
+.inicio-bienvenida {
+  padding: var(--espacio-l) 0;
+  text-align: center;
+}
+
+.inicio-bienvenida p {
+  margin: 0 0 var(--espacio-l);
+}
+
+.inicio-bienvenida__botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--espacio-m);
+}

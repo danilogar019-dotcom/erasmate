@@ -1,0 +1,42 @@
+/* Móvil primero: 1 columna */
+.cuadricula-tarjetas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espacio-m);
+}
+
+/* Tablet: 2 columnas */
+@media (min-width: 600px) {
+  .cuadricula-tarjetas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Ordenador: 4 columnas */
+@media (min-width: 960px) {
+  .cuadricula-tarjetas {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.tarjeta {
+  padding: var(--espacio-m);
+  border-top: 4px solid var(--color-secundario);
+  border-radius: var(--radio);
+  background-color: var(--color-superficie);
+}
+
+.tarjeta__icono {
+  font-size: 2rem;
+}
+
+.tarjeta__titulo {
+  margin: var(--espacio-s) 0;
+  font-family: var(--fuente-titulos);
+  font-size: var(--tam-subtitulo);
+  font-weight: 600;
+}
+
+.tarjeta__descripcion {
+  margin: 0;
+}
