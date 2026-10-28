@@ -1,0 +1,32 @@
+.aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espacio-s);
+  max-width: 420px;
+  margin: 0 auto var(--espacio-m);
+  padding: var(--espacio-m);
+  border-left: 6px solid;
+  border-radius: var(--radio);
+  background-color: var(--color-superficie);
+}
+
+.aviso p {
+  margin: 0;
+}
+
+.aviso a {
+  color: var(--color-primario);
+  font-weight: 600;
+}
+
+.aviso--exito {
+  border-color: var(--color-secundario);
+}
+
+.aviso--error {
+  border-color: var(--color-error);
+}
+
+.aviso--aviso {
+  border-color: var(--color-aviso);
+}
