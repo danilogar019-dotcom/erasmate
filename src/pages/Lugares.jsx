@@ -94,7 +94,7 @@ function Lugares() {
 
       {/* aria-live: los lectores de pantalla anuncian el número de resultados al filtrar */}
       <p className="lugares-resultado" aria-live="polite">
-        {cargando ? 'Cargando lugares…' : `Se han encontrado ${lugares.length} lugares.`}
+        {cargando ? 'Cargando lugares…' : `Se han encontrado ${lugares.length} ${lugares.length === 1 ? 'lugar' : 'lugares'}.`}
       </p>
 
       {!cargando && !error && lugares.length === 0 && (
