@@ -1,0 +1,31 @@
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  margin-block: 1.5rem;
+}
+
+.filtros .campo {
+  flex: 1 1 220px;
+  margin: 0;
+}
+
+.lugares-resultado {
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.lista-lugares {
+  list-style: none;
+  padding: 0;
+}
+
+.lugar__datos {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.95rem;
+}

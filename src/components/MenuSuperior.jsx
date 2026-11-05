@@ -9,6 +9,7 @@ function MenuSuperior() {
       <nav aria-label="Menú principal">
         <ul className="menu-superior__enlaces">
           <li><NavLink to="/" end>Inicio</NavLink></li>
+          <li><NavLink to="/lugares">Lugares</NavLink></li>
           <li><NavLink to="/ayuda">Ayuda</NavLink></li>
           <li><NavLink to="/login">Iniciar sesión</NavLink></li>
           <li><NavLink to="/perfil">Perfil</NavLink></li>
