@@ -1,0 +1,17 @@
+.perfil-datos {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.5rem 1rem;
+  /* Mismo ancho y centrado que el formulario y los avisos */
+  max-width: 420px;
+  margin: 1.5rem auto;
+}
+
+.perfil-datos dt {
+  font-weight: 700;
+}
+
+.perfil-datos dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}

@@ -1,5 +1,6 @@
 import { Routes, Route } from 'react-router-dom';
 import Inicio from './pages/Inicio';
+import Lugares from './pages/Lugares';
 import Login from './pages/Login';
 import Registro from './pages/Registro';
 import Ayuda from './pages/Ayuda';
@@ -7,6 +8,7 @@ import Perfil from './pages/Perfil';
 import NoEncontrada from './pages/NoEncontrada';
 import MenuSuperior from './components/MenuSuperior';
 import AvisoConexion from './components/AvisoConexion';
+import RutaProtegida from './components/RutaProtegida';
 
 function App() {
   return (
@@ -15,10 +17,11 @@ function App() {
       <MenuSuperior />
       <Routes>
         <Route path="/" element={<Inicio />} />
+        <Route path="/lugares" element={<Lugares />} />
         <Route path="/login" element={<Login />} />
         <Route path="/registro" element={<Registro />} />
         <Route path="/ayuda" element={<Ayuda />} />
-        <Route path="/perfil" element={<Perfil />} />
+        <Route path="/perfil" element={<RutaProtegida><Perfil /></RutaProtegida>} />
         <Route path="*" element={<NoEncontrada />} />
       </Routes>
     </>

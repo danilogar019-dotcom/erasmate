@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import CampoTexto from '../components/CampoTexto';
 import Aviso from '../components/Aviso';
 import { patronEmail } from '../utils/validaciones';
+import { registrarUsuario } from '../services/api';
 
 const formularioVacio = { nombre: '', email: '', contrasena: '', repetir: '' };
 
@@ -28,21 +29,41 @@ function validar(datos) {
 function Registro() {
   const [datos, setDatos] = useState(formularioVacio);
   const [errores, setErrores] = useState({});
-  const [cuentaCreada, setCuentaCreada] = useState(false);
+  const [errorServidor, setErrorServidor] = useState('');
+  const [enviando, setEnviando] = useState(false);
+  const navigate = useNavigate();
 
   function cambiarCampo(evento) {
     const { name, value } = evento.target;
     setDatos({ ...datos, [name]: value });
   }
 
-  function enviar(evento) {
+  async function enviar(evento) {
     evento.preventDefault();
+    setErrorServidor('');
+
+    // 1. Validación en el navegador: si hay errores, no se envía la petición
     const nuevosErrores = validar(datos);
     setErrores(nuevosErrores);
+    if (Object.keys(nuevosErrores).length > 0) return;
 
-    if (Object.keys(nuevosErrores).length === 0) {
-      setCuentaCreada(true);
-      setDatos(formularioVacio);
+    // 2. Petición al backend: guarda el usuario en la tabla "usuario"
+    setEnviando(true);
+    try {
+      await registrarUsuario({
+        nombre: datos.nombre.trim(),
+        email: datos.email.trim().toLowerCase(),
+        password: datos.contrasena,
+      });
+      // 3. Registro correcto: salto al login con un mensaje de éxito
+      navigate('/login', {
+        state: { mensaje: 'Cuenta creada correctamente. Ya puedes iniciar sesión.' },
+      });
+    } catch (error) {
+      // Email ya registrado (409), sin conexión con el servidor, etc.
+      setErrorServidor(error.message);
+    } finally {
+      setEnviando(false);
     }
   }
 
@@ -52,11 +73,7 @@ function Registro() {
     <main className="pagina-formulario">
       <h1>Crear cuenta</h1>
 
-      {cuentaCreada && (
-        <Aviso tipo="exito">
-          Cuenta creada correctamente. Ya puedes <Link to="/login">iniciar sesión</Link>.
-        </Aviso>
-      )}
+      {errorServidor && <Aviso tipo="error">{errorServidor}</Aviso>}
       {hayErrores && (
         <Aviso tipo="error">Revisa los campos marcados en rojo.</Aviso>
       )}
@@ -74,7 +91,9 @@ function Registro() {
           onChange={cambiarCampo} error={errores.repetir} autoComplete="new-password" />
 
         <p className="formulario__nota">Los campos con * son obligatorios.</p>
-        <button type="submit" className="boton boton-primario">Crear cuenta</button>
+        <button type="submit" className="boton boton-primario" disabled={enviando} aria-busy={enviando}>
+          {enviando ? 'Creando cuenta…' : 'Crear cuenta'}
+        </button>
         <p className="formulario__nota">¿Ya tienes cuenta? <Link to="/login">Inicia sesión</Link></p>
       </form>
     </main>
