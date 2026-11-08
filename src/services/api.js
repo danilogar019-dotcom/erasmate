@@ -3,10 +3,16 @@ const API_URL = 'http://localhost:8081/api';
 
 // Función base: hace la petición y gestiona los errores de la API
 async function peticion(ruta, opciones = {}) {
-  const respuesta = await fetch(`${API_URL}${ruta}`, {
-    headers: { 'Content-Type': 'application/json' },
-    ...opciones,
-  });
+  let respuesta;
+  try {
+    respuesta = await fetch(`${API_URL}${ruta}`, {
+      headers: { 'Content-Type': 'application/json' },
+      ...opciones,
+    });
+  } catch {
+    // fetch falla si el servidor está apagado o no hay conexión
+    throw new Error('No se ha podido conectar con el servidor. Inténtalo más tarde.');
+  }
 
   if (!respuesta.ok) {
     // La API devuelve los errores como { "error": "mensaje" }
