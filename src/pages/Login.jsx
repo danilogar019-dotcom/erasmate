@@ -1,8 +1,10 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import CampoTexto from '../components/CampoTexto';
 import Aviso from '../components/Aviso';
 import { patronEmail } from '../utils/validaciones';
+import { iniciarSesion } from '../services/api';
+import { guardarSesion } from '../utils/sesion';
 
 function validar(datos) {
   const errores = {};
@@ -20,21 +22,44 @@ function validar(datos) {
 function Login() {
   const [datos, setDatos] = useState({ email: '', contrasena: '' });
   const [errores, setErrores] = useState({});
-  const [sesionIniciada, setSesionIniciada] = useState(false);
+  const [errorServidor, setErrorServidor] = useState('');
+  const [enviando, setEnviando] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  // Mensaje que llega desde otra página (registro correcto, ruta protegida...)
+  const mensaje = location.state?.mensaje;
+  // Página a la que volver tras iniciar sesión (por defecto, el perfil)
+  const destino = location.state?.desde ?? '/perfil';
 
   function cambiarCampo(evento) {
     const { name, value } = evento.target;
     setDatos({ ...datos, [name]: value });
   }
 
-  function enviar(evento) {
+  async function enviar(evento) {
     evento.preventDefault();
+    setErrorServidor('');
+
     const nuevosErrores = validar(datos);
     setErrores(nuevosErrores);
+    if (Object.keys(nuevosErrores).length > 0) return;
 
-    if (Object.keys(nuevosErrores).length === 0) {
-      localStorage.setItem('usuario', datos.email);
-      setSesionIniciada(true);
+    setEnviando(true);
+    try {
+      // El backend comprueba email y contraseña y devuelve el usuario
+      const usuario = await iniciarSesion({
+        email: datos.email.trim().toLowerCase(),
+        password: datos.contrasena,
+      });
+      // Guardamos la respuesta de sesión en sessionStorage y entramos a la zona logueada
+      guardarSesion(usuario);
+      navigate(destino, { replace: true });
+    } catch (error) {
+      // 401: datos incorrectos · sin conexión con el servidor
+      setErrorServidor(error.message);
+    } finally {
+      setEnviando(false);
     }
   }
 
@@ -44,11 +69,8 @@ function Login() {
     <main className="pagina-formulario">
       <h1>Iniciar sesión</h1>
 
-      {sesionIniciada && (
-        <Aviso tipo="exito">
-          Sesión iniciada correctamente. Ve a <Link to="/perfil">tu perfil</Link>.
-        </Aviso>
-      )}
+      {mensaje && !errorServidor && <Aviso tipo="exito">{mensaje}</Aviso>}
+      {errorServidor && <Aviso tipo="error">{errorServidor}</Aviso>}
       {hayErrores && (
         <Aviso tipo="error">Revisa los campos marcados en rojo.</Aviso>
       )}
@@ -59,7 +81,9 @@ function Login() {
         <CampoTexto id="contrasena" etiqueta="Contraseña *" tipo="password" valor={datos.contrasena}
           onChange={cambiarCampo} error={errores.contrasena} autoComplete="current-password" />
 
-        <button type="submit" className="boton boton-primario">Iniciar sesión</button>
+        <button type="submit" className="boton boton-primario" disabled={enviando} aria-busy={enviando}>
+          {enviando ? 'Iniciando sesión…' : 'Iniciar sesión'}
+        </button>
         <p className="formulario__nota">¿No tienes cuenta? <Link to="/registro">Crea una</Link></p>
       </form>
     </main>

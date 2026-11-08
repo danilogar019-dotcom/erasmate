@@ -52,7 +52,7 @@ function Registro() {
     try {
       await registrarUsuario({
         nombre: datos.nombre.trim(),
-        email: datos.email.trim(),
+        email: datos.email.trim().toLowerCase(),
         password: datos.contrasena,
       });
       // 3. Registro correcto: salto al login con un mensaje de éxito
