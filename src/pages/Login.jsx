@@ -29,6 +29,7 @@ function Login() {
 
   // Mensaje que llega desde otra página (registro correcto, ruta protegida...)
   const mensaje = location.state?.mensaje;
+  const tipoMensaje = location.state?.tipo ?? 'exito';
   // Página a la que volver tras iniciar sesión (por defecto, el perfil)
   const destino = location.state?.desde ?? '/perfil';
 
@@ -69,7 +70,7 @@ function Login() {
     <main className="pagina-formulario">
       <h1>Iniciar sesión</h1>
 
-      {mensaje && !errorServidor && <Aviso tipo="exito">{mensaje}</Aviso>}
+      {mensaje && !errorServidor && <Aviso tipo={tipoMensaje}>{mensaje}</Aviso>}
       {errorServidor && <Aviso tipo="error">{errorServidor}</Aviso>}
       {hayErrores && (
         <Aviso tipo="error">Revisa los campos marcados en rojo.</Aviso>

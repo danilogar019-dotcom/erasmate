@@ -8,6 +8,7 @@ import Perfil from './pages/Perfil';
 import NoEncontrada from './pages/NoEncontrada';
 import MenuSuperior from './components/MenuSuperior';
 import AvisoConexion from './components/AvisoConexion';
+import RutaProtegida from './components/RutaProtegida';
 
 function App() {
   return (
@@ -20,7 +21,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/registro" element={<Registro />} />
         <Route path="/ayuda" element={<Ayuda />} />
-        <Route path="/perfil" element={<Perfil />} />
+        <Route path="/perfil" element={<RutaProtegida><Perfil /></RutaProtegida>} />
         <Route path="*" element={<NoEncontrada />} />
       </Routes>
     </>
