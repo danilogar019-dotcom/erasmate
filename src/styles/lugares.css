@@ -29,3 +29,8 @@
   gap: 0.25rem;
   font-size: 0.95rem;
 }
+
+.lugar__favorito {
+  margin-top: 1rem;
+  width: 100%;
+}
