@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import Aviso from '../components/Aviso';
-import { obtenerCiudades, obtenerCategorias, obtenerLugares } from '../services/api';
+// NUEVO: funciones de favoritos y sesión
+import { obtenerCiudades, obtenerCategorias, obtenerLugares, obtenerFavoritos, anadirFavorito, quitarFavorito } from '../services/api';
+import { obtenerSesion } from '../utils/sesion';
 
 const iconosCategoria = {
   Playas: '🏖️',
@@ -27,6 +29,10 @@ function Lugares() {
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState('');
 
+  // NUEVO: si hay sesión, guardo los ids de los lugares favoritos del usuario
+  const idUsuario = obtenerSesion()?.idUsuario;
+  const [idsFavoritos, setIdsFavoritos] = useState([]);
+
   // Carga las opciones de los filtros (ciudades y categorías) una sola vez
   useEffect(() => {
     Promise.all([obtenerCiudades(), obtenerCategorias()])
@@ -48,6 +54,14 @@ function Lugares() {
       .finally(() => setCargando(false));
   }, [filtros]);
 
+  // NUEVO: carga los favoritos del usuario (solo si ha iniciado sesión)
+  useEffect(() => {
+    if (!idUsuario) return;
+    obtenerFavoritos(idUsuario)
+      .then((lista) => setIdsFavoritos(lista.map((lugar) => lugar.idLugar)))
+      .catch(() => setError(mensajeSinConexion));
+  }, [idUsuario]);
+
   function cambiarFiltro(evento) {
     const { name, value } = evento.target;
     setCargando(true);
@@ -57,6 +71,21 @@ function Lugares() {
   function limpiarFiltros() {
     setCargando(true);
     setFiltros(filtrosVacios);
+  }
+
+  // NUEVO: añade o quita un lugar de favoritos según si ya lo era
+  async function cambiarFavorito(idLugar) {
+    try {
+      if (idsFavoritos.includes(idLugar)) {
+        await quitarFavorito(idUsuario, idLugar);
+        setIdsFavoritos(idsFavoritos.filter((id) => id !== idLugar));
+      } else {
+        await anadirFavorito(idUsuario, idLugar);
+        setIdsFavoritos([...idsFavoritos, idLugar]);
+      }
+    } catch (error) {
+      setError(error.message);
+    }
   }
 
   return (
@@ -115,6 +144,19 @@ function Lugares() {
                 <li><strong>Categoría:</strong> {lugar.categoria.nombre}</li>
                 <li><strong>Precio:</strong> {formatearPrecio(lugar.precioAprox)}</li>
               </ul>
+
+              {/* NUEVO: botón de favorito, solo si hay sesión iniciada */}
+              {idUsuario && (
+                <button
+                  type="button"
+                  className="boton boton-secundario lugar__favorito"
+                  onClick={() => cambiarFavorito(lugar.idLugar)}
+                  aria-pressed={idsFavoritos.includes(lugar.idLugar)}
+                >
+                  <span aria-hidden="true">{idsFavoritos.includes(lugar.idLugar) ? '★' : '☆'}</span>
+                  {idsFavoritos.includes(lugar.idLugar) ? ' Quitar de favoritos' : ' Añadir a favoritos'}
+                </button>
+              )}
             </article>
           </li>
         ))}
