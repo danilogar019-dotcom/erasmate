@@ -15,3 +15,29 @@
   margin: 0;
   overflow-wrap: anywhere;
 }
+.perfil-favoritos {
+  max-width: 420px;
+  margin: 2rem auto;
+}
+
+.perfil-favoritos__lista {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.perfil-favoritos__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+}
+
+.perfil-favoritos__item p {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+}
