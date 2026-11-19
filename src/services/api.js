@@ -41,10 +41,14 @@ export function obtenerCategorias() {
 }
 
 // ---------- Lugares (con filtros opcionales) ----------
-export function obtenerLugares({ ciudad, categoria } = {}) {
+// Solo se añaden a la URL los filtros que tienen valor, por ejemplo:
+// /lugares?ciudad=3&texto=playa&precioMax=20
+export function obtenerLugares({ ciudad, categoria, texto, precioMax } = {}) {
   const parametros = new URLSearchParams();
   if (ciudad) parametros.append('ciudad', ciudad);
   if (categoria) parametros.append('categoria', categoria);
+  if (texto) parametros.append('texto', texto.trim());
+  if (precioMax !== '' && precioMax !== undefined && precioMax !== null) parametros.append('precioMax', precioMax);
   const consulta = parametros.toString();
   return peticion(`/lugares${consulta ? `?${consulta}` : ''}`);
 }
