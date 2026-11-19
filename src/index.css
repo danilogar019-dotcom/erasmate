@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap');
+/* Las fuentes de Google se cargan en index.html (antes había un @import aquí, que bloqueaba la carga) */
 @import './styles/variables.css';
 @import './styles/base.css';
 @import './styles/botones.css';

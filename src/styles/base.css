@@ -43,3 +43,9 @@ img {
   outline: 3px solid var(--color-acento);
   outline-offset: 2px;
 }
+/* Reserva siempre el hueco de la barra de scroll. Sin esto, en Lugares la barra
+   aparece cuando llegan las tarjetas del backend, la página se estrecha y todo
+   el contenido se mueve (Lighthouse lo detectaba como CLS de 0,711) */
+html {
+  scrollbar-gutter: stable;
+}
