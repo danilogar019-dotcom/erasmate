@@ -1,14 +1,23 @@
+/* Los campos se alinean por arriba (así las ayudas no los descuadran)
+   y en pantallas estrechas pasan a una sola columna */
 .filtros {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 1rem;
-  align-items: flex-end;
+  align-items: start;
   margin-block: 1.5rem;
 }
 
 .filtros .campo {
-  flex: 1 1 220px;
   margin: 0;
+}
+
+/* Los botones van en su propia fila, debajo de todos los campos */
+.filtros__botones {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-s);
 }
 
 .lugares-resultado {
@@ -33,4 +42,59 @@
 .lugar__favorito {
   margin-top: 1rem;
   width: 100%;
+}
+/* ---------- Filtros activos (chips) ---------- */
+.filtros-activos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-s);
+  margin-bottom: var(--espacio-m);
+}
+
+.filtros-activos__titulo {
+  margin: 0;
+  font-weight: 600;
+}
+
+.filtros-activos__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-s);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 4px 4px 12px;
+  border: 2px solid var(--color-primario);
+  border-radius: 999px;
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  font-size: 0.9rem;
+}
+
+.chip__quitar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--color-primario);
+  color: var(--color-texto-sobre-color);
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.chip__quitar:hover,
+.chip__quitar:focus-visible {
+  background-color: var(--color-error);
+  outline: 2px solid var(--color-texto);
+  outline-offset: 2px;
 }
