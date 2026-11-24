@@ -143,7 +143,7 @@ function Lugares() {
     setErrores({});
   }
 
-  // NUEVO: lista de filtros activos para pintar los chips
+  // lista de filtros activos para pintar los chips
   const nombreCiudad = ciudades.find((c) => String(c.idCiudad) === String(filtros.ciudad))?.nombre;
   const nombreCategoria = categorias.find((c) => String(c.idCategoria) === String(filtros.categoria))?.nombre;
   const filtrosActivos = [
