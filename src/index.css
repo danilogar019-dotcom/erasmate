@@ -1,4 +1,3 @@
-/* Las fuentes de Google se cargan en index.html (antes había un @import aquí, que bloqueaba la carga) */
 @import './styles/variables.css';
 @import './styles/base.css';
 @import './styles/botones.css';

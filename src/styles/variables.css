@@ -10,8 +10,9 @@
   --color-aviso: #EF6C00;
   --color-texto-sobre-color: #FFFFFF;
 
-  --fuente-titulos: 'Poppins', sans-serif;
-  --fuente-texto: 'Inter', sans-serif;
+  /* Green Coding: fuentes del sistema (System Font Stack), no se descarga ninguna fuente */
+  --fuente-titulos: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fuente-texto: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --tam-titulo: 1.5rem;     /* 24px */
   --tam-subtitulo: 1.125rem; /* 18px */
   --tam-texto: 1rem;        /* 16px */

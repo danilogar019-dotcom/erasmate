@@ -3,8 +3,8 @@
 // para que la app cargue más rápido y funcione aunque no haya conexión.
 
 // Si cambio algo de este archivo, subo la versión para que se borre la caché vieja
-const CACHE_APP = 'erasmate-app-v4'; // HTML, JS, CSS, iconos y fuentes
-const CACHE_API = 'erasmate-api-v4'; // últimas respuestas del backend
+const CACHE_APP = 'erasmate-app-v5'; // HTML, JS, CSS e iconos
+const CACHE_API = 'erasmate-api-v5'; // últimas respuestas del backend
 const URL_API = 'http://localhost:8081';
 
 // Archivos que se guardan nada más instalar el Service Worker
@@ -66,8 +66,8 @@ self.addEventListener('fetch', (evento) => {
   } else if (peticion.mode === 'navigate') {
     // Páginas (/, /lugares, /login...): es una SPA, así que sin conexión devuelvo el index.html guardado
     evento.respondWith(paginaPrimeroRed(peticion, evento));
-  } else if (url.origin === self.location.origin || url.hostname.includes('fonts.g')) {
-    // JS, CSS, iconos y fuentes de Google: primero la caché (carga instantánea)
+  } else if (url.origin === self.location.origin) {
+    // JS, CSS e iconos: primero la caché (carga instantánea)
     evento.respondWith(primeroCache(peticion));
   }
 });

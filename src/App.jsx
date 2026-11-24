@@ -1,29 +1,34 @@
+import { lazy, Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Inicio from './pages/Inicio';
-import Lugares from './pages/Lugares';
-import Login from './pages/Login';
-import Registro from './pages/Registro';
-import Ayuda from './pages/Ayuda';
-import Perfil from './pages/Perfil';
-import NoEncontrada from './pages/NoEncontrada';
 import MenuSuperior from './components/MenuSuperior';
 import AvisoConexion from './components/AvisoConexion';
 import RutaProtegida from './components/RutaProtegida';
+
+// Green Coding: cada página (menos Inicio) se descarga solo cuando se visita (code splitting)
+const Lugares = lazy(() => import('./pages/Lugares'));
+const Login = lazy(() => import('./pages/Login'));
+const Registro = lazy(() => import('./pages/Registro'));
+const Ayuda = lazy(() => import('./pages/Ayuda'));
+const Perfil = lazy(() => import('./pages/Perfil'));
+const NoEncontrada = lazy(() => import('./pages/NoEncontrada'));
 
 function App() {
   return (
     <>
       <AvisoConexion />
       <MenuSuperior />
-      <Routes>
-        <Route path="/" element={<Inicio />} />
-        <Route path="/lugares" element={<Lugares />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/registro" element={<Registro />} />
-        <Route path="/ayuda" element={<Ayuda />} />
-        <Route path="/perfil" element={<RutaProtegida><Perfil /></RutaProtegida>} />
-        <Route path="*" element={<NoEncontrada />} />
-      </Routes>
+      <Suspense fallback={<main><p>Cargando...</p></main>}>
+        <Routes>
+          <Route path="/" element={<Inicio />} />
+          <Route path="/lugares" element={<Lugares />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/registro" element={<Registro />} />
+          <Route path="/ayuda" element={<Ayuda />} />
+          <Route path="/perfil" element={<RutaProtegida><Perfil /></RutaProtegida>} />
+          <Route path="*" element={<NoEncontrada />} />
+        </Routes>
+      </Suspense>
     </>
   );
 }
