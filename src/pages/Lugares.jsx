@@ -6,6 +6,7 @@ import CampoTexto from '../components/CampoTexto';
 import { obtenerCiudades, obtenerCategorias, obtenerLugares, obtenerFavoritos, anadirFavorito, quitarFavorito } from '../services/api';
 import { obtenerSesion } from '../utils/sesion';
 import { formatearPrecio } from '../utils/lugares';
+import { obtenerPreferencias } from '../utils/preferencias';
 import ImagenLugar from '../components/ImagenLugar';
 
 // Filtros que se mandan al backend
@@ -47,7 +48,15 @@ function Lugares() {
   const [ciudades, setCiudades] = useState([]);
   const [categorias, setCategorias] = useState([]);
   const [lugares, setLugares] = useState([]);
-  const [filtros, setFiltros] = useState(filtrosVacios);
+  // Al entrar, si hay sesión, los filtros empiezan con la ciudad y la categoría preferidas del usuario
+  const [filtros, setFiltros] = useState(() => {
+    const { ciudad, categoria } = obtenerPreferencias(obtenerSesion()?.idUsuario);
+    return { ...filtrosVacios, ciudad, categoria };
+  });
+  const [conPreferencias] = useState(() => {
+    const { ciudad, categoria } = obtenerPreferencias(obtenerSesion()?.idUsuario);
+    return Boolean(ciudad || categoria);
+  });
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState('');
   // NUEVO: lo que escribe el usuario en el buscador y sus errores de validación
@@ -214,6 +223,13 @@ function Lugares() {
           </button>
         </div>
       </form>
+
+      {/* Aviso de que se han aplicado las preferencias guardadas en el Perfil */}
+      {conPreferencias && (
+        <Aviso tipo="exito">
+          Se han aplicado tus preferencias del <Link to="/perfil">perfil</Link>. Puedes quitarlas con los filtros de abajo.
+        </Aviso>
+      )}
 
       {/* NUEVO: chips con los filtros activos; cada uno se quita sin perder los demás */}
       {filtrosActivos.length > 0 && (
