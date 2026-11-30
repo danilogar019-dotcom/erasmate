@@ -8,12 +8,14 @@ import Perfil from './pages/Perfil';
 import NoEncontrada from './pages/NoEncontrada';
 import MenuSuperior from './components/MenuSuperior';
 import AvisoConexion from './components/AvisoConexion';
+import ControlSesion from './components/ControlSesion';
 import RutaProtegida from './components/RutaProtegida';
 
 function App() {
   return (
     <>
       <AvisoConexion />
+      <ControlSesion />
       <MenuSuperior />
       <Routes>
         <Route path="/" element={<Inicio />} />

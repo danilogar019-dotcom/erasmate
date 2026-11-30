@@ -1,17 +1,28 @@
+import { obtenerSesion, cerrarSesion } from '../utils/sesion';
+
 // Dirección de la API de Spring Boot (proyecto erasmate-backend)
 const API_URL = 'http://localhost:8081/api';
 
 // Función base: hace la petición y gestiona los errores de la API
 async function peticion(ruta, opciones = {}) {
+  // Si hay sesión, mandamos el token JWT en la cabecera Authorization
+  const sesion = obtenerSesion();
+  const cabeceras = { 'Content-Type': 'application/json' };
+  if (sesion?.token) cabeceras.Authorization = `Bearer ${sesion.token}`;
+
   let respuesta;
   try {
-    respuesta = await fetch(`${API_URL}${ruta}`, {
-      headers: { 'Content-Type': 'application/json' },
-      ...opciones,
-    });
+    respuesta = await fetch(`${API_URL}${ruta}`, { ...opciones, headers: cabeceras });
   } catch {
     // fetch falla si el servidor está apagado o no hay conexión
     throw new Error('No se ha podido conectar con el servidor. Inténtalo más tarde.');
+  }
+
+  // 401 con sesión iniciada = el token ha caducado o no es válido:
+  // se cierra la sesión y se avisa a ControlSesion para que lleve al login
+  if (respuesta.status === 401 && sesion?.token) {
+    cerrarSesion();
+    window.dispatchEvent(new Event('sesion-caducada'));
   }
 
   if (!respuesta.ok) {
