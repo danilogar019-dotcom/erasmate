@@ -34,7 +34,9 @@ async function peticion(ruta, opciones = {}) {
     } catch {
       // La respuesta no tenía cuerpo JSON
     }
-    throw new Error(mensaje);
+    const error = new Error(mensaje);
+    error.estado = respuesta.status; // 400, 401, 404... para poder distinguirlos
+    throw error;
   }
 
   // 204 No Content: no hay cuerpo que leer
@@ -62,6 +64,11 @@ export function obtenerLugares({ ciudad, categoria, texto, precioMax } = {}) {
   if (precioMax !== '' && precioMax !== undefined && precioMax !== null) parametros.append('precioMax', precioMax);
   const consulta = parametros.toString();
   return peticion(`/lugares${consulta ? `?${consulta}` : ''}`);
+}
+
+// Un lugar concreto, para la página de detalle
+export function obtenerLugar(idLugar) {
+  return peticion(`/lugares/${idLugar}`);
 }
 
 // ---------- Usuarios ----------

@@ -1,17 +1,12 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import Aviso from '../components/Aviso';
 import CampoTexto from '../components/CampoTexto';
 // NUEVO: funciones de favoritos y sesión
 import { obtenerCiudades, obtenerCategorias, obtenerLugares, obtenerFavoritos, anadirFavorito, quitarFavorito } from '../services/api';
 import { obtenerSesion } from '../utils/sesion';
-
-const iconosCategoria = {
-  Playas: '🏖️',
-  Transporte: '🚌',
-  Trámites: '📄',
-  Ocio: '🎉',
-  Restaurantes: '🍽️',
-};
+import { formatearPrecio } from '../utils/lugares';
+import ImagenLugar from '../components/ImagenLugar';
 
 // Filtros que se mandan al backend
 const filtrosVacios = { ciudad: '', categoria: '', texto: '', precioMax: '' };
@@ -47,12 +42,6 @@ function validarBusqueda({ texto, precioMax }) {
   return errores;
 }
 const mensajeSinConexion = 'No se ha podido conectar con el servidor. Comprueba que la API está arrancada.';
-
-function formatearPrecio(precio) {
-  if (precio === null || precio === undefined) return 'Precio no disponible';
-  if (precio === 0) return 'Gratis';
-  return `${precio.toLocaleString('es-ES', { minimumFractionDigits: 2 })} € aprox.`;
-}
 
 function Lugares() {
   const [ciudades, setCiudades] = useState([]);
@@ -272,16 +261,20 @@ function Lugares() {
         {lugares.map((lugar) => (
           <li key={lugar.idLugar}>
             <article className="tarjeta">
-              <span className="tarjeta__icono" aria-hidden="true">
-                {iconosCategoria[lugar.categoria.nombre] ?? '📍'}
-              </span>
-              <h2 className="tarjeta__titulo">{lugar.nombre}</h2>
+              <ImagenLugar lugar={lugar} />
+              <h2 className="tarjeta__titulo">
+                <Link to={`/lugares/${lugar.idLugar}`}>{lugar.nombre}</Link>
+              </h2>
               <p className="tarjeta__descripcion">{lugar.descripcion}</p>
               <ul className="lugar__datos">
                 <li><strong>Ciudad:</strong> {lugar.ciudad.nombre}</li>
                 <li><strong>Categoría:</strong> {lugar.categoria.nombre}</li>
                 <li><strong>Precio:</strong> {formatearPrecio(lugar.precioAprox)}</li>
               </ul>
+
+              <Link to={`/lugares/${lugar.idLugar}`} className="boton boton-secundario lugar__detalle">
+                Ver detalle <span className="sr-only">de {lugar.nombre}</span>
+              </Link>
 
               {/* NUEVO: botón de favorito, solo si hay sesión iniciada */}
               {idUsuario && (
