@@ -63,8 +63,10 @@ self.addEventListener('fetch', (evento) => {
   if (url.origin === URL_API) {
     // Datos del backend: primero la red (datos actualizados) y, si no hay conexión, los últimos guardados
     evento.respondWith(primeroRed(peticion, CACHE_API));
-  } else if (peticion.mode === 'navigate') {
-    // Páginas (/, /lugares, /login...): es una SPA, así que sin conexión devuelvo el index.html guardado
+  } else if (peticion.mode === 'navigate' && !url.pathname.startsWith('/ayuda/')) {
+    // Páginas (/, /lugares, /login...): es una SPA, así que sin conexión devuelvo el index.html guardado.
+    // Las páginas de la ayuda de HelpNDoc (/ayuda/...) no entran aquí: son HTML propios y no deben
+    // guardarse como si fueran el index.html de la app
     evento.respondWith(paginaPrimeroRed(peticion, evento));
   } else if (url.origin === self.location.origin || url.hostname.includes('fonts.g')) {
     // JS, CSS, iconos y fuentes de Google: primero la caché (carga instantánea)

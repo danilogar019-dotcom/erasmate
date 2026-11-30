@@ -11,6 +11,7 @@ import MenuSuperior from './components/MenuSuperior';
 import AvisoConexion from './components/AvisoConexion';
 import ControlSesion from './components/ControlSesion';
 import AplicarPreferencias from './components/AplicarPreferencias';
+import AyudaF1 from './components/AyudaF1';
 import RutaProtegida from './components/RutaProtegida';
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
       <AvisoConexion />
       <ControlSesion />
       <AplicarPreferencias />
+      <AyudaF1 />
       <MenuSuperior />
       <Routes>
         <Route path="/" element={<Inicio />} />

@@ -38,3 +38,24 @@
   color: var(--color-error);
   font-weight: 700;
 }
+
+.ayuda-manual {
+  margin-block: var(--espacio-l);
+  padding: var(--espacio-m);
+  border-left: 6px solid var(--color-primario);
+  border-radius: var(--radio);
+  background-color: var(--color-superficie);
+}
+
+.ayuda-manual__consejo {
+  margin: var(--espacio-m) 0 0;
+  font-size: 0.95rem;
+}
+
+kbd {
+  padding: 2px 6px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font-family: inherit;
+  font-weight: 700;
+}
