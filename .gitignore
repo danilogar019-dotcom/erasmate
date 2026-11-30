@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Fotos sin optimizar (las WebP buenas están en public/img/lugares)
+fotos-originales
