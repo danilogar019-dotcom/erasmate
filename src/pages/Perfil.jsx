@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Aviso from '../components/Aviso';
 import ModalConfirmacion from '../components/ModalConfirmacion';
+import FormularioPreferencias from '../components/FormularioPreferencias';
 import { obtenerSesion, cerrarSesion } from '../utils/sesion';
 // NUEVO: funciones de favoritos
 import { obtenerFavoritos, quitarFavorito } from '../services/api';
@@ -82,6 +83,8 @@ function Perfil() {
           ))}
         </ul>
       </section>
+
+      <FormularioPreferencias idUsuario={usuario.idUsuario} />
 
       <div className="formulario">
         <button type="button" className="boton boton-peligro" onClick={() => setModalAbierto(true)}>

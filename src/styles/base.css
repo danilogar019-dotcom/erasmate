@@ -49,3 +49,12 @@ img {
 html {
   scrollbar-gutter: stable;
 }
+
+/* Preferencia "Tamaño del texto" del Perfil: como todo está en rem, crece toda la web */
+html[data-tamano-texto="grande"] {
+  font-size: 112.5%;
+}
+
+html[data-tamano-texto="muy-grande"] {
+  font-size: 125%;
+}
