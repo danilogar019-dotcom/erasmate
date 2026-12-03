@@ -48,13 +48,13 @@ function Login() {
 
     setEnviando(true);
     try {
-      // El backend comprueba email y contraseña y devuelve el usuario
-      const usuario = await iniciarSesion({
+      // El backend comprueba email y contraseña y devuelve { token, usuario }
+      const respuesta = await iniciarSesion({
         email: datos.email.trim().toLowerCase(),
         password: datos.contrasena,
       });
-      // Guardamos la respuesta de sesión en sessionStorage y entramos a la zona logueada
-      guardarSesion(usuario);
+      // Guardamos el usuario y su token JWT en sessionStorage y entramos a la zona logueada
+      guardarSesion(respuesta.usuario, respuesta.token);
       navigate(destino, { replace: true });
     } catch (error) {
       // 401: datos incorrectos · sin conexión con el servidor

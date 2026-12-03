@@ -9,7 +9,7 @@ const preguntas = [
   },
   {
     pregunta: '¿Qué es el NIE y dónde lo pido?',
-    respuesta: 'Es el número de identidad de extranjero. En la sección Recursos encontrarás los pasos y dónde pedir cita.',
+    respuesta: 'Es el número de identidad de extranjero. En Lugares, filtra por la categoría «Trámites» para ver las oficinas de Relaciones Internacionales de la ULPGC y la ULL, que te indican dónde pedir cita.',
   },
   {
     pregunta: '¿Puedo cambiar entre modo claro y oscuro?',
@@ -17,11 +17,28 @@ const preguntas = [
   },
 ];
 
+import { RUTA_AYUDA } from '../utils/ayuda';
+
 function Ayuda() {
   return (
     <main className="pagina-ayuda">
       <h1>Ayuda</h1>
       <p>Resolvemos las dudas más habituales sobre ErasMate.</p>
+
+      {/* Manual de ayuda completo generado con HelpNDoc */}
+      <section className="ayuda-manual" aria-labelledby="titulo-manual">
+        <h2 id="titulo-manual">Manual de ayuda completo</h2>
+        <p>
+          Explica paso a paso todas las pantallas de ErasMate, con capturas, índice de contenidos,
+          palabras clave y buscador.
+        </p>
+        <a href={RUTA_AYUDA} target="_blank" rel="noopener noreferrer" className="boton boton-primario">
+          Abrir el manual de ayuda <span className="sr-only">(se abre en una pestaña nueva)</span>
+        </a>
+        <p className="ayuda-manual__consejo">
+          Consejo: pulsa <kbd>F1</kbd> en cualquier pantalla para abrir la ayuda de esa pantalla.
+        </p>
+      </section>
 
       <section aria-labelledby="titulo-preguntas">
         <h2 id="titulo-preguntas">Preguntas frecuentes</h2>

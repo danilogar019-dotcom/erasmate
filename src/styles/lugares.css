@@ -98,3 +98,85 @@
   outline: 2px solid var(--color-texto);
   outline-offset: 2px;
 }
+
+/* ---------- Fotos de los lugares ---------- */
+/* aspect-ratio + width/height en el <img>: el hueco se reserva antes de que llegue la foto */
+.imagen-lugar {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: calc(var(--radio) - 4px);
+  background-color: var(--color-fondo);
+  margin-bottom: var(--espacio-s);
+}
+
+/* Si no hay foto: el icono de la categoría ocupa el mismo hueco */
+.imagen-lugar--vacia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+}
+
+.tarjeta__titulo a {
+  color: inherit;
+}
+
+.lugar__detalle {
+  margin-top: 0.75rem;
+  width: 100%;
+}
+
+/* ---------- Detalle de un lugar ---------- */
+.migas {
+  margin-bottom: var(--espacio-m);
+}
+
+.detalle-lugar {
+  display: grid;
+  gap: var(--espacio-l);
+}
+
+.detalle-lugar .imagen-lugar {
+  max-height: 460px;
+  margin: 0;
+}
+
+.detalle-lugar__etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-s);
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--espacio-m);
+}
+
+.detalle-lugar__etiquetas .chip {
+  padding: 4px 12px;
+}
+
+.detalle-lugar__descripcion {
+  font-size: 1.1rem;
+}
+
+.detalle-lugar__botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-s);
+  margin-top: var(--espacio-m);
+}
+
+/* Texto solo para lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
