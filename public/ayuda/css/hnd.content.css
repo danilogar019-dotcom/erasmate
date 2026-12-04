@@ -59,34 +59,43 @@ a.rvts10, span.rvts10
 }
 span.rvts11
 {
- font-size: 16pt;
- font-weight: bold;
+ font-family: 'Segoe UI';
 }
 span.rvts12
 {
- font-size: 14pt;
- font-style: italic;
+ font-family: 'Segoe UI';
  font-weight: bold;
 }
 span.rvts13
 {
+ font-size: 14pt;
+ font-family: 'Segoe UI';
+ font-style: italic;
  font-weight: bold;
 }
-span.rvts14 /* Font Style */
+span.rvts14
+{
+ font-size: 16pt;
+ font-family: 'Segoe UI';
+ font-weight: bold;
+ color: #1e3a8a;
+}
+span.rvts15 /* Font Style */
 {
  font-family: 'Tahoma', 'Geneva', sans-serif;
  font-style: italic;
  color: #c0c0c0;
 }
-a.rvts15, span.rvts15 /* Font Style */
+a.rvts16, span.rvts16 /* Font Style */
 {
  font-family: 'Tahoma', 'Geneva', sans-serif;
  font-style: italic;
  color: #6666ff;
  text-decoration: underline;
 }
-span.rvts16
+span.rvts17
 {
+ font-family: 'Segoe UI';
  font-style: italic;
 }
 /* ========== Para Styles ========== */
