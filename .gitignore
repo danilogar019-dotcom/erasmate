@@ -25,3 +25,7 @@ dist-ssr
 
 # Fotos sin optimizar (las WebP buenas están en public/img/lugares)
 fotos-originales
+
+# Archivos temporales de HelpNDoc mientras el proyecto está abierto
+*.hnd-journal
+*.lck
